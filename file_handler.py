@@ -6,7 +6,7 @@ class BitStreamIO:
     @staticmethod
     def write(file_name = "compressed_file.bin", height = 0, width = 0, block_size = 0, codebook_size = 0, indices = np.array([])):
         with open(file_name, "wb") as file:
-            header_bytes = struct.pack("HHBH", height, width, block_size, codebook_size)
+            header_bytes = struct.pack("<HHBH", height, width, block_size, codebook_size)
             file.write(header_bytes)
             file.write(indices.tobytes())
 
@@ -14,7 +14,7 @@ class BitStreamIO:
     def read(file_name):
         with open(file_name, "rb") as file:
             header_bytes = file.read(7)
-            height, width, block_size, codebook_size = struct.unpack("HHBH", header_bytes)
+            height, width, block_size, codebook_size = struct.unpack("<HHBH", header_bytes)
             payload = file.read()
 
             if codebook_size <= 256:
@@ -34,12 +34,12 @@ class Codebook:
 
     @staticmethod
     def load(file_name = "codebook.npy"):
-        codebook_data = np.load(file_name)
-        return codebook_data
+        codebook = np.load(file_name)
+        return codebook
 
     @staticmethod
-    def get(codebook_data, index):
-        return codebook_data[index]
+    def get(codebook, index):
+        return codebook[index]
 
 class MetricsCalculator:
     @staticmethod
