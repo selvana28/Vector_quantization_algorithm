@@ -26,10 +26,10 @@ class BitStreamIO:
 
             return height, width, block_size, codebook_size, indices
 
-class codebook:
+class Codebook:
     @staticmethod
-    def save(file_name = "codebook.npy", codebook_data = None):
-        np.save(file_name, codebook_data)
+    def save(file_name = "codebook.npy", codebook = None):
+        np.save(file_name, codebook)
         print(f"Codebook saved to {file_name}")
 
     @staticmethod
@@ -59,6 +59,6 @@ class MetricsCalculator:
         compressed_file_size = os.path.getsize(compressed_file_name)
         total_compressed_size = compressed_file_size + codebook_size
         if total_compressed_size == 0: return 0.0
-        
+
         ratio = original_image / total_compressed_size
         return ratio
