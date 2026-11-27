@@ -44,7 +44,6 @@ class ImageIO:
             image = image[:, :, 0]
         Image.fromarray(image).save(path)
 
-
 class Padder:
     @staticmethod
     def pad(image, block_size):
@@ -72,7 +71,6 @@ class Padder:
             original_shape = padding_info
         height, width = original_shape[:2]
         return image[:height, :width, ...].copy()
-
 
 class BlockProcessor:
     @staticmethod
